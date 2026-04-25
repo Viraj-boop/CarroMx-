@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cream + terracotta + charcoal Mexican-inspired palette */
+    --background: 36 33% 97%;
+    --foreground: 20 14% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 14% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 12%;
+
+    /* Terracotta primary */
+    --primary: 14 78% 52%;
+    --primary-foreground: 36 33% 97%;
+    --primary-glow: 18 92% 62%;
+
+    /* Deep charcoal as secondary surface */
+    --secondary: 20 14% 12%;
+    --secondary-foreground: 36 33% 97%;
+
+    --muted: 30 20% 92%;
+    --muted-foreground: 20 8% 42%;
+
+    /* Warm gold accent */
+    --accent: 38 92% 55%;
+    --accent-foreground: 20 14% 12%;
+
+    /* WhatsApp green */
+    --whatsapp: 142 70% 45%;
+    --whatsapp-foreground: 0 0% 100%;
+
+    /* Verified blue */
+    --verified: 210 95% 55%;
+    --verified-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 14 78% 52%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-warm: linear-gradient(135deg, hsl(14 78% 52%), hsl(38 92% 55%));
+    --gradient-dark: linear-gradient(180deg, hsl(20 14% 12% / 0) 0%, hsl(20 14% 8% / 0.95) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(14 78% 52%) 0%, hsl(18 92% 62%) 50%, hsl(38 92% 55%) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 4px 20px -4px hsl(20 14% 12% / 0.08);
+    --shadow-elevated: 0 12px 40px -8px hsl(14 78% 52% / 0.25);
+    --shadow-float: 0 8px 24px -6px hsl(20 14% 12% / 0.18);
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 20 14% 8%;
+    --foreground: 36 33% 97%;
+    --card: 20 14% 12%;
+    --card-foreground: 36 33% 97%;
+    --popover: 20 14% 12%;
+    --popover-foreground: 36 33% 97%;
+    --primary: 18 92% 62%;
+    --primary-foreground: 20 14% 8%;
+    --secondary: 20 14% 18%;
+    --secondary-foreground: 36 33% 97%;
+    --muted: 20 14% 16%;
+    --muted-foreground: 30 10% 65%;
+    --accent: 38 92% 55%;
+    --accent-foreground: 20 14% 8%;
+    --border: 20 14% 20%;
+    --input: 20 14% 20%;
+    --ring: 18 92% 62%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .gradient-warm { background: var(--gradient-warm); }
+  .gradient-hero { background: var(--gradient-hero); }
+  .gradient-dark-overlay { background: var(--gradient-dark); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+  .shadow-float { box-shadow: var(--shadow-float); }
+  .ease-out-expo { transition-timing-function: var(--ease-out); }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}
